@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نتائجك</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="results.js" defer></script>
+    
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #1e3a8a; color: white; }
+        .top { background: #22c55e; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="controls">
+    <button class="btn primary" onclick="toggleBestMode()">🏆 Clean</button>
+    <button class="btn warning" onclick="toggleSort()">📉 ترتيب</button>
+    <button class="btn accent" onclick="toggleChart()">📈 تحليل</button>
+    <button class="btn danger" onclick="clearResults()">🗑️ حذف</button>
+    <button class="btn success" onclick="startWeakTraining()">🔥 تدريب</button>
+</div>
+</div>
+<select id="subject-filter" onchange="onSubjectChange()"></select>
+
+<div id="subject-actions" style="margin-top:10px;"></div>
+
+<div id="subject-actions" style="margin-top:10px;"></div>
+<h2>📋 النتائج</h2>
+<table>
+    <thead>
+        <tr>
+            <th>المادة</th>
+            <th>المحاضرة</th>
+            <th>الدرجة</th>
+            <th>التاريخ</th>
+        </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+</table>
+
+<h2>📊 عدد المحاولات لكل مادة</h2>
+<table>
+<thead>
+    <tr>
+        <th>المحاضرة</th>
+        <th>عدد المحاولات</th>
+    </tr>
+</thead>
+    <tbody id="attempts-body"></tbody>
+</table>
+
+<!-- مخفي بالبداية -->
+<div id="charts-section" style="display:none; margin-top:30px;">
+    <h2>📈 التحليل البياني</h2>
+    <canvas id="lineChart"></canvas>
+
+    <h2>🎯 مستوى كل مادة (Radar)</h2>
+    <canvas id="radarChart"></canvas>
+</div>
+<script src="results.js" ></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
